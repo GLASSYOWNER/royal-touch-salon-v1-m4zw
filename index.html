@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<!-- V1 Simple Minimal | GitHub→Vercel | AI Website Factory -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Touch Salon | Premium Grooming & Beauty Kanpur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2C3E50;
+            --accent: #E74C3C;
+            --bg: #fff;
+            --surface: #f9fafb;
+            --text: #111827;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #1a252f;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 10px 0;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400&q=85');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 72px);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-btns .btn-outline {
+            border-color: white;
+            color: white;
+        }
+
+        .hero-btns .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .stat-bar {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            padding: 20px 40px;
+            border-radius: 8px;
+            display: inline-flex;
+        }
+
+        .stat-item h3 {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .stat-item span {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+
+        /* Services */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 4px;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+        }
+
+        .service-card:hover {
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border-bottom-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .counter-item h4 {
+            font-size: 40px;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+        }
+
+        .counter-item p {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            padding: 40px;
+            background: var(--surface);
+            border-radius: 4px;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .client-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .stars {
+            color: #f1c40f;
+            font-size: 12px;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-banner h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-banner .btn {
+            background: white;
+            color: var(--primary);
+            margin-top: 24px;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 40px;
+            background: var(--surface);
+            border-radius: 4px;
+        }
+
+        .contact-card h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p, .contact-card a {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 450px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-weight: 800;
+            font-size: 24px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .copyright {
+            font-size: 12px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 992px) {
+            .services-grid, .about-grid, .testimonials-grid, .gallery-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-grid { gap: 40px; }
+            .hero-btns { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; }
+            .stat-bar { flex-direction: column; gap: 20px; width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <a href="#" class="logo">Royal Touch</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-toggle">☰</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <p style="letter-spacing: 0.3em; margin-bottom: 16px;">THE ART OF GROOMING</p>
+                <h1>Redefining Luxury</h1>
+                <p>Experience Kanpur's most prestigious salon destination. Professional care, royal treatment, and exceptional styling for the modern individual.</p>
+                <div class="hero-btns">
+                    <a href="https://wa.me/919336051388" target="_blank" class="btn btn-primary">Book Appointment</a>
+                    <a href="#services" class="btn btn-outline">Explore Services</a>
+                </div>
+                <div class="stat-bar">
+                    <div class="stat-item">
+                        <h3>4.9/5</h3>
+                        <span>1072 Reviews</span>
+                    </div>
+                    <div class="stat-item">
+                        <h3>15+</h3>
+                        <span>Years Experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10k+</h3>
+                        <span>Happy Clients</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our Services</h2>
+                <p>Indulge in our curated range of services designed to make you look and feel your absolute best.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <h3>Precision Haircuts</h3>
+                    <p>Modern and classic cuts tailored to your face shape and hair texture by expert stylists.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Luxury Shave</h3>
+                    <p>A traditional straight-razor experience including hot towels and premium oils.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Advanced Facials</h3>
+                    <p>Revitalize your skin with our specialized treatments targeting hydration and rejuvenation.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Hair Coloring</h3>
+                    <p>From subtle highlights to complete transformations using high-end, damage-free dyes.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Beard Sculpting</h3>
+                    <p>Expert shaping and maintenance to keep your facial hair looking sharp and healthy.</p>
+                </div>
+                <div class="service-card reveal">
+                    <h3>Spa Pedicure</h3>
+                    <p>Complete foot care and relaxation in our dedicated quiet zones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding" style="background: var(--surface);">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h2>Legacy of Excellence</h2>
+                    <p>Founded on the principles of precision and hospitality, Royal Touch Salon has been a cornerstone of luxury in Kanpur for over 15 years. We believe that grooming is not just a service, but a ritual of self-care.</p>
+                    <p>Our team consists of internationally trained stylists who stay at the forefront of global trends while maintaining the personal touch our clients have come to love.</p>
+                    <a href="https://wa.me/919336051388" target="_blank" class="btn btn-primary">Connect with us</a>
+                </div>
+                <div class="counter-grid">
+                    <div class="counter-item reveal">
+                        <h4 data-count="15">0</h4>
+                        <p>Years in business</p>
+                    </div>
+                    <div class="counter-item reveal">
+                        <h4 data-count="12">0</h4>
+                        <p>Expert Stylists</p>
+                    </div>
+                    <div class="counter-item reveal">
+                        <h4 data-count="25">0</h4>
+                        <p>Awards Won</p>
+                    </div>
+                    <div class="counter-item reveal">
+                        <h4 data-count="100">0</h4>
+                        <span>% Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Client Stories</h2>
+                <p>Trusted by over 10,000 satisfied customers across Kanpur.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"The only place I trust with my hair. The attention to detail is truly 'Royal'. Best salon in Kalyanpur."</p>
+                    <div class="client-info">
+                        <span class="client-name">Anshul Verma</span>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"Great atmosphere and highly skilled staff. Their facials are incredibly relaxing and effective."</p>
+                    <div class="client-info">
+                        <span class="client-name">Priya Singh</span>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"I've been coming here for 5 years. The consistency and professionalism are unmatched in the city."</p>
+                    <div class="client-info">
+                        <span class="client-name">Rahul Khanna</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section-padding" style="background: var(--surface);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our Studio</h2>
+                <p>A glimpse into the sanctuary of style where magic happens.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=85" alt="Salon Interior 1">
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&q=85" alt="Salon Interior 2">
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=85" alt="Salon Interior 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner reveal">
+        <div class="container">
+            <h2>Ready for a Transformation?</h2>
+            <p>Book your appointment today and discover the Royal Touch.</p>
+            <a href="tel:+919336051388" class="btn">Call +91 93360 51388</a>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Visit Us</h2>
+                <p>Conveniently located in the heart of Kalyanpur, Kanpur.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card reveal">
+                    <h3>Our Address</h3>
+                    <p>Gulmohar Residency, Plot no.1 New azad nagar tendulkar mega store, near anandeshwar construction, Kalyanpur, Kanpur, UP 208017</p>
+                </div>
+                <div class="contact-card reveal">
+                    <h3>Phone & WhatsApp</h3>
+                    <p><a href="tel:+919336051388">+91 93360 51388</a></p>
+                    <p><a href="https://wa.me/919336051388" target="_blank">Chat on WhatsApp</a></p>
+                </div>
+                <div class="contact-card reveal">
+                    <h3>Working Hours</h3>
+                    <p>Mon - Sun: 10:00 AM - 09:00 PM</p>
+                </div>
+            </div>
+            <div class="map-wrapper reveal">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3571.23456789!2d80.25!3d26.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c3865cd9746b3%3A0x123456789abcdef!2sKalyanpur%2C%20Kanpur!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <span class="footer-logo">Royal Touch</span>
+            <div class="social-links">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="https://wa.me/919336051388" target="_blank">WhatsApp</a>
+            </div>
+            <p class="copyright">&copy; 2023 Royal Touch Salon Kanpur. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal on Scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Trigger counters if they exist in this entry
+                    const counters = entry.target.querySelectorAll('[data-count]');
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-count');
+                        const speed = 2000 / target;
+                        let count = 0;
+                        
+                        const updateCount = () => {
+                            if (count < target) {
+                                count++;
+                                counter.innerText = count + (target === 100 ? '%' : '+');
+                                setTimeout(updateCount, speed);
+                            } else {
+                                counter.innerText = target + (target === 100 ? '%' : '+');
+                            }
+                        };
+                        updateCount();
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileToggle.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            if(navLinks.style.display === 'flex') {
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = 'white';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.padding = '20px';
+                navLinks.style.textAlign = 'center';
+            }
+        });
+
+        // Ensure WA links open in new tab (as per instructions)
+        document.querySelectorAll('a[href^="https://wa.me"]').forEach(link => {
+            link.setAttribute('target', '_blank');
+        });
+    </script>
+</body>
+</html>
